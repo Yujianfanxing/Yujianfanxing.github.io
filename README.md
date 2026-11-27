@@ -1,13 +1,5 @@
-# Yujianfanxing.github.io
-自我介绍 · 孙钰梵的音乐、摄影与随笔。
+# 钰见梵星的个人主页
 
-## 添加照片
-1. 进入 assets 文件夹，点击 Add file → Upload files，上传 JPG、PNG 或 WebP 并提交。
-2. 回到仓库打开 photos.js，点击铅笔。人像放在 portrait，静物或风景放在 still。复制组内第一行，更换文件名、照片标题和画面描述，行尾保留逗号。例如：
+将新照片上传到 assets，在 photos.js 的 portrait 或 still 中登记文件名、标题和画面描述。每次人像拍摄在 sessions 中新增一项，填写相册名、拍摄日期及该组照片的文件名。files 的顺序就是翻页顺序，第一张用作相册封面。
 
-    ["summer.jpg", "夏天的窗台", "窗台上的花和半杯咖啡"],
-
-3. 点击 Commit changes。顺序即展示顺序，前三张在相册首页出现，其余可展开查看。Pages 发布后刷新网站。
-
-## 本地预览
-下载仓库并解压，双击 index.html 即可浏览。相册与二维码都随网页保存，网易云音乐、小红书和微信原文需要联网。
+直接打开 index.html 即可在本地预览。音乐统计、文章与联系二维码在 index.html 中维护。

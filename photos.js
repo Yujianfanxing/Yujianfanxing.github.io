@@ -15,4 +15,7 @@ const albums = {
     ["ginkgo.webp", "银杏的晴天", "金色银杏枝叶伸入蓝天"],
     ["moon.webp", "白昼的月亮", "云和树梢之间的半轮月亮"]
   ]
-};
+};const sessions = [
+  {name:"西十二银杏", date:"2026.11.21", files:["leaf.webp","reach.webp","gold.webp","tree.webp"]},
+  {name:"YIJIA CAFE", date:"2026.10.28", files:["night.webp","tv.webp","cap.webp","cat.webp"]}
+];
