@@ -173,3 +173,33 @@ dialog.qr .viewer-nav { display: none; }
 .contacts img {background:white;aspect-ratio:1;width:100%;padding:10px;object-fit:contain;margin-bottom:12px;}
 @media(max-width:850px){.contacts {grid-template-columns:repeat(3,1fr);row-gap:22px;}}
 @media(max-width:650px){nav {gap:9px;}.tracks>div {grid-template-columns:1fr max-content;}#article-links {grid-template-columns:1fr;}.contacts {grid-template-columns:repeat(2,1fr);}.photo-card strong {font-size:17px;}.metrics dl {grid-template-columns:repeat(2,1fr);}}
+
+.record-layout .metrics { grid-column:1/-1; margin:12px 0 0; padding:24px 0 0; border-top:1px solid #94a89966; }
+.record-layout {row-gap:24px;}
+@media(min-width:1000px){.record-layout {grid-template-columns:.85fr 1.15fr;}}
+.metrics dl {grid-template-columns:1.24fr repeat(3,1fr);gap:0;}
+.metrics dl>div {display:flex;flex-direction:column-reverse;align-items:flex-start;padding-left:clamp(12px,3vw,48px);border-left:1px solid #82958b60;}
+.metrics dl>div:first-child {padding-left:0;border:0;}
+.metrics dd {position:relative;isolation:isolate;background:none;color:#faf5df;font:normal clamp(36px,4.8vw,72px)/1.16 Georgia,serif;letter-spacing:-.055em;white-space:nowrap;}
+.metrics dd:after {content:"";position:absolute;z-index:-1;left:2%;right:0;bottom:8%;height:.11em;background:#c1b46788;transform:rotate(-2deg);}
+.metrics dd small {font:14px var(--serif);letter-spacing:0;margin-left:4px;}
+.metrics dt,.metrics p {font-size:11px;letter-spacing:.08em;}
+.metrics dt {margin-top:6px;}.metrics p {margin-top:19px;text-align:right;}
+.album-pages {position:relative;display:block;margin:14px 20px 12px 4px;isolation:isolate;}
+.album-pages img {border:4px solid #fffdf5;box-shadow:0 2px 8px #382b2026;}
+.album-pages img:not(:last-child) {position:absolute;inset:0;transform-origin:bottom left;}
+.album-pages img:first-child {transform:translate(8px,-4px) rotate(2.6deg);}
+.album-pages img:nth-child(2) {transform:translate(4px,-2px) rotate(1.3deg);}
+.album-pages img:last-child {position:relative;}
+.single-photo {display:block;}
+.journal-info p {text-indent:2em;}
+.more-stories {margin:42px 0 10px;font-size:23px;}
+#article-links {grid-template-columns:1fr;margin-top:0;}
+#article-links a {grid-template-columns:minmax(0,1fr) 7rem;align-items:baseline;}
+#article-links time {text-align:right;font:13px/1.6 var(--sans);font-variant-numeric:tabular-nums;}
+.contacts {grid-template-columns:repeat(6,minmax(0,120px));gap:clamp(12px,3vw,42px);}
+.contacts img {width:100%;max-width:112px;margin:0 auto 9px;}
+.viewer-bar {position:sticky;top:0;z-index:2;background:#22251f;}
+#viewer-close {border:1px solid #aaa8;border-radius:4px;padding:4px 12px;}
+dialog.qr .viewer-shell {width:min(88vw,320px);}
+@media(max-width:750px){.contacts {grid-template-columns:repeat(3,minmax(0,104px));}.metrics dl {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;}.metrics dl>div:nth-child(3) {border:0;padding-left:0;}.metrics dd {font-size:clamp(35px,8vw,56px);}.album-pages {margin-right:12px;}.album-pages img {border-width:2px;}}

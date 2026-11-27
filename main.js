@@ -39,7 +39,16 @@ function renderAlbum(category) {
     button.type="button"; button.className="photo-card";
     img.src="assets/"+list[index][0]; img.alt=list[index][2]; img.loading="lazy";
     label.textContent=title; meta.textContent=info;
-    button.append(img,label,meta); button.onclick=()=>openPhotos(list,index,portrait ? title : ""); grid.append(button);
+    const frame = document.createElement("span");
+    frame.className = portrait ? "album-pages" : "single-photo";
+    if (portrait) {
+      for (const photo of list.slice(1,3).reverse()) {
+        const page = document.createElement("img");
+        page.src = "assets/" + photo[0]; page.alt = ""; page.loading = "lazy";
+        frame.append(page);
+      }
+    }
+    frame.append(img); button.append(frame,label,meta); button.onclick=()=>openPhotos(list,index,portrait ? title : ""); grid.append(button);
   }
   byId("gallery-count").textContent = cards.length + (portrait ? " 本相册" : " 幅");
 }
@@ -49,7 +58,7 @@ document.querySelectorAll("[data-category]").forEach(button => button.onclick = 
 });
 byId("image-prev").onclick = () => showPhoto(current-1);
 byId("image-next").onclick = () => showPhoto(current+1);
-byId("viewer-close").onclick = () => dialog.close();
+
 dialog.onclick = e => {if(e.target === dialog) dialog.close();};
 dialog.onkeydown = e => {
   if (dialog.classList.contains("qr")) return;
@@ -70,4 +79,5 @@ document.querySelectorAll("[data-qr]").forEach(a => a.onclick=e=>{
   viewerImage.src=a.href; viewerImage.alt=title; byId("viewer-title").textContent=title; dialog.showModal();
 });
 renderAlbum("portrait");
+
 
