@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="孙钰梵，钰见梵星。原创纯音乐、人像与静物摄影，以及钰见梵星的人间流浪日记。">
+  <title>孙钰梵 · 钰见梵星</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="photos.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="#top"><span class="rosette" aria-hidden="true">✳</span>钰见梵星</a>
+    <nav aria-label="主导航"><a href="#music">音乐</a><a href="#photos">摄影</a><a href="#journal">文字</a></nav>
+  </header>
+  <main id="main">
+    <section class="opening wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="roman" lang="en">Sun Yufan</p>
+        <h1 id="name">孙钰梵<span class="name-dot" aria-hidden="true">.</span></h1>
+        <p class="motto">调停自我与世界者。</p>
+        <p class="bio">我从曲靖来到武汉，在华中科技大学读微电子。写歌时叫钰见·梵星，给笔友写信时署名亦尘。这里放着我的曲子、照片，还有一些想慢慢说的话。</p>
+        <a class="under" href="#music">听听我的音乐 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="cover">
+        <div class="photo-stack">
+          <img id="cover-img" class="main-print" src="assets/ginkgo.webp" alt="蓝天里伸出一枝金黄的银杏" fetchpriority="high" width="800" height="700">
+          <div class="small-print"><img id="cover-detail" src="assets/leaf.webp" alt="" width="300" height="210"></div>
+        </div>
+        <figcaption><span id="cover-caption" aria-live="polite">摄影手记 · 银杏的晴天</span><span class="turn"><button type="button" id="cover-prev" aria-label="上一组封面">←</button><button type="button" id="cover-next" aria-label="下一组封面">→</button></span></figcaption>
+      </figure>
+    </section>
+
+    <section id="music" class="sound chapter" aria-labelledby="music-title">
+      <div class="wrap sound-inner">
+        <div class="sound-head">
+          <div><p class="section-kicker">原创纯音乐</p><h2 id="music-title">音乐<span class="en" lang="en">Music</span></h2></div>
+          <a class="text-link" href="https://music.163.com/#/artist/desc?id=34531218" target="_blank" rel="noopener">网易云音乐人主页 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="record-layout">
+          <figure class="record" aria-label="一笺清浅入夏来单曲封面"><div class="vinyl" aria-hidden="true"></div><img src="assets/album.webp" alt="一笺清浅入夏来的树影与天空封面" loading="lazy" width="260" height="260"></figure>
+          <div class="listening">
+            <h3>一笺清浅入夏来</h3>
+            <p class="artist">钰见·梵星 <span>／</span> 02:48</p>
+            <p class="record-note">2020 年，初三的寒假。我花了好几天才让 Cubase 里的琴声传进耳机，在返校前一天交出了第一首作品。后来写的这首《一笺清浅入夏来》，累计有了 1,020 万次播放。</p>
+            <div class="listen-actions"><a class="listen" id="featured-listen" href="https://music.163.com/#/song?id=1943071000" target="_blank" rel="noopener"><span aria-hidden="true">▷</span> 去网易云听</a><a class="text-link" href="assets/report.jpg" target="_blank" rel="noopener">作品战报 ↗</a></div>
+          </div>
+        </div>
+        <div class="tracks">
+          <div><span>另一首代表作</span><strong>风暖人间草木香</strong><small>03:18</small><a id="second-track" href="https://music.163.com/#/search/m/?s=%E9%A3%8E%E6%9A%96%E4%BA%BA%E9%97%B4%E8%8D%89%E6%9C%A8%E9%A6%99%20%E9%92%B0%E8%A7%81%C2%B7%E6%A2%B5%E6%98%9F&amp;type=1" target="_blank" rel="noopener">在网易云搜歌 ↗</a></div>
+          <div><span>听众推荐视频</span><strong>一笺清浅入夏来</strong><small>哔哩哔哩</small><a href="https://www.bilibili.com/video/BV1vx421m7SL/" target="_blank" rel="noopener">观看视频 ↗</a></div>
+        </div>
+        <p class="snapshot">据网易云音乐人数据中心截图，全部作品累计播放 2,353.6 万次，收藏 83.2 万次。</p>
+      </div>
+    </section>
+
+    <section id="photos" class="gallery chapter wrap" aria-labelledby="photo-title">
+      <div class="section-head"><div><p class="section-kicker">人像与日常</p><h2 id="photo-title">摄影<span class="en" lang="en">Photographs</span></h2></div><a class="text-link" href="https://www.xiaohongshu.com/user/profile/6027dfa9000000000101e166" target="_blank" rel="noopener">去小红书约拍 ↗</a></div>
+      <div class="filters" aria-label="选择摄影集"><button type="button" data-category="portrait" aria-pressed="true">人像</button><button type="button" data-category="still" aria-pressed="false">静物与风景</button><span id="gallery-count" aria-live="polite"></span></div>
+      <div id="photo-grid" class="photo-grid"></div>
+      <button type="button" id="gallery-more" class="more" hidden>展开相册 ↓</button>
+      <noscript><p><a href="assets/leaf.webp">欣赏人像摄影</a>　<a href="assets/coffee.webp">欣赏静物摄影</a></p></noscript>
+    </section>
+
+    <section id="journal" class="journal chapter" aria-labelledby="journal-title"><div class="wrap">
+      <div class="section-head"><div><p class="section-kicker">微信公众号</p><h2 id="journal-title">文字<span class="en" lang="en">Journal</span></h2></div><a class="text-link" href="assets/wechat.jpg" data-qr>公众号二维码 <span aria-hidden="true">↗</span></a></div>
+      <div class="journal-spread">
+        <a class="featured-story" href="https://mp.weixin.qq.com/s/FI03F1_4XXyreHj2g2hKDg" target="_blank" rel="noopener">
+          <div class="story-image"><img src="assets/moon.webp" alt="我的摄影作品：云层间的月亮，与文末写到的明月相照" loading="lazy" width="640" height="240"></div>
+          <span class="story-type">置顶随笔　·　2025.11.15</span><h3>杏花的花语是害羞的爱</h3><p class="excerpt">“明月高悬，不独照我。可我依旧爱那轮明月，也爱望向月时的自己。”</p><span class="read">读这篇文章 ↗</span>
+        </a>
+        <div class="journal-info"><h3>钰见梵星的<br>人间流浪日记</h3><p>从前我给笔友写信，现在也在这里写。车筐里最后一片梧桐叶飞走的那天，写了《四季都有花开》。十八岁坐了三十多个小时的火车去福州听双笙，那一晚，后来写进了《杏花的花语是害羞的爱》。</p>
+          <details id="article-list"><summary>翻阅其他随笔 <span aria-hidden="true">＋</span></summary><ol id="article-links"><li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/kxbLoKtJIECxR-PRUbfyIw">2025｜看来去都作纪念，今时人和旧梦作别<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/hyBVjrajZYPULULiPE9QKQ">四季都有花开<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Kxb6JKkqjXyw-No5YsOKcg">所有细碎的陪伴，拼成了每一个不同的我<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bvEZ3ag3WLnsN_4obXrjEg">随笔｜我被淹没在一条叫做未来的河里（高中版）<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/i3TT52_tlV7amBEjWtGMGQ">可是他/她没有收到回信<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/VsWwUrYCoDQ-brCTSEvISA">2024｜我被淹没在一条叫做未来的河里<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/XHvp0oA_zFgvcIbohJd8iQ">一场注定没有结果的答辩<span aria-hidden="true">↗</span></a></li>
+<li><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7ANL6tEs10U0uYXZm3nOCQ">我与五百一十二个我<span aria-hidden="true">↗</span></a></li></ol></details><a class="text-link" href="https://mp.weixin.qq.com/s?__biz=MzkzNjUxMzUyOA==&amp;mid=2247483707&amp;idx=1&amp;sn=ca6c02c36eb1be4ca3b5b7a97c966887" target="_blank" rel="noopener">看我剪的 2024 年末短片 · 04:41 ↗</a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot wrap"><span>© 孙钰梵 · 钰见梵星</span><a href="#top">回到页首 ↑</a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-shell"><div class="viewer-bar"><p id="viewer-title"></p><button type="button" id="viewer-close" aria-label="关闭">关闭 ×</button></div>
+      <img id="viewer-image" alt=""><div class="viewer-nav"><button type="button" id="image-prev" aria-label="上一张照片">←</button><span id="viewer-count" aria-live="polite"></span><button type="button" id="image-next" aria-label="下一张照片">→</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
