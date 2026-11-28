@@ -81,3 +81,66 @@ document.querySelectorAll("[data-qr]").forEach(a => a.onclick=e=>{
 renderAlbum("portrait");
 
 
+
+const coverPanel = document.querySelector(".cover");
+const stack = document.querySelector(".photo-stack");
+const play = byId("cover-play");
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let hovering = false;
+let timer;
+function scheduleCover() {
+  clearTimeout(timer);
+  play.textContent = paused ? "▷" : "Ⅱ";
+  play.setAttribute("aria-label", paused ? "播放封面轮播" : "暂停封面轮播");
+  if (paused || hovering || document.hidden || dialog.open) return;
+  timer = setTimeout(() => { turnCover(1); scheduleCover(); }, 5500);
+}
+play.onclick = () => { paused = !paused; scheduleCover(); };
+coverPanel.addEventListener("pointerenter", e => { hovering = e.pointerType === "mouse"; scheduleCover(); });
+coverPanel.addEventListener("pointerleave", () => { hovering = false; scheduleCover(); });
+coverPanel.addEventListener("click", scheduleCover);
+document.addEventListener("visibilitychange", scheduleCover);
+dialog.addEventListener("close", scheduleCover);
+new MutationObserver(scheduleCover).observe(dialog,{attributes:true,attributeFilter:["open"]});
+let drag, suppressClick = false;
+stack.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  drag = {id:e.pointerId,x:e.clientX,y:e.clientY}; suppressClick=false;
+  e.target.setPointerCapture(e.pointerId);
+});
+stack.addEventListener("pointercancel", () => {drag=null;});
+stack.addEventListener("pointerup", e => {
+  if (drag?.id !== e.pointerId) return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
+  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) {
+    suppressClick=true;turnCover(dx<0?1:-1);scheduleCover();
+  }
+});
+stack.addEventListener("click", e => {
+  if(suppressClick){suppressClick=false;e.preventDefault();e.stopImmediatePropagation();}
+}, true);
+scheduleCover();
+
+const shelf=byId("photo-grid"), controls=document.querySelector(".shelf-controls");
+function syncShelf() {
+  const capacity=Number(getComputedStyle(shelf).getPropertyValue("--columns")) || 4;
+  const count=shelf.childElementCount;
+  shelf.style.setProperty("--visible",Math.max(1,Math.min(capacity,count)));
+  shelf.classList.toggle("two-rows",count>capacity);
+  const end=shelf.scrollWidth-shelf.clientWidth;
+  controls.hidden=!shelf.classList.contains("sessions") || end<2;
+  byId("shelf-prev").disabled=shelf.scrollLeft<2;
+  byId("shelf-next").disabled=shelf.scrollLeft>=end-2;
+}
+for(const [id,direction] of [["shelf-prev",-1],["shelf-next",1]]) {
+  byId(id).onclick=()=>shelf.scrollBy({left:direction*(shelf.clientWidth+16),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+}
+shelf.addEventListener("scroll",syncShelf,{passive:true});
+new ResizeObserver(syncShelf).observe(shelf);
+new MutationObserver(()=>{shelf.scrollLeft=0;syncShelf();}).observe(shelf,{childList:true});
+syncShelf();
+const backTop=document.querySelector(".back-top");
+function syncTop(){backTop.hidden=window.scrollY<80;}
+window.addEventListener("scroll",syncTop,{passive:true});
+syncTop();
+
