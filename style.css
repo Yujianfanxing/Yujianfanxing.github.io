@@ -223,3 +223,9 @@ dialog.qr .viewer-shell {width:min(88vw,320px);}
 .sessions.two-rows {grid-template-rows:repeat(2,auto);}
 .sessions .album-pages img {max-height:clamp(135px,22vh,240px);}
 
+
+@media (min-width: 651px) {
+  .photo-grid:not(.sessions) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .single-photo { aspect-ratio: 4 / 3; }
+  .single-photo img { height: 100%; }
+}

@@ -1,17 +1,26 @@
 const byId = id => document.getElementById(id);
 const photos = new Map(Object.values(albums).flat().map(photo => [photo[0], photo]));
-const covers = [["ginkgo.webp","leaf.webp"],["coffee.webp","night.webp"],["moon.webp","tree.webp"]];
+const coverTracks = [
+  albums.still,
+  sessions.map(session => photos.get(session.files[0])).filter(Boolean)
+];
 
 const dialog = byId("viewer");
 let cover = 0, current = 0, active = [], albumName = "";
+function coverPhotos() {
+  return coverTracks.map(track => track[(cover % track.length + track.length) % track.length]);
+}
 function turnCover(step) {
-  cover = (cover + step + covers.length) % covers.length;
-  covers[cover].forEach((file,i) => {
-    const img = byId(i ? "cover-detail" : "cover-img");
-    img.src = "assets/" + file;
-    img.alt = photos.get(file)[2];
+  cover += step;
+  const slides = coverPhotos();
+  slides.forEach((photo, index) => {
+    const img = byId(index ? "cover-detail" : "cover-img");
+    img.closest("button").hidden = !photo;
+    if (!photo) return;
+    img.src = "assets/" + photo[0];
+    img.alt = photo[2];
   });
-  byId("cover-caption").textContent = "摄影手记 · " + photos.get(covers[cover][0])[1];
+  byId("cover-caption").textContent = ["摄影手记", (slides[0] || slides[1])?.[1]].filter(Boolean).join(" · ");
 }
 function showPhoto(index) {
   current = (index + active.length) % active.length;
@@ -27,7 +36,10 @@ function openPhotos(list,index=0,name="") {
 }
 byId("cover-prev").onclick = () => turnCover(-1);
 byId("cover-next").onclick = () => turnCover(1);
-document.querySelectorAll(".photo-stack button").forEach((b,i) => b.onclick = () => openPhotos(covers[cover].map(f => photos.get(f)), i));
+document.querySelectorAll(".photo-stack button").forEach((b,i) => b.onclick = () => {
+  const slides = coverPhotos();
+  openPhotos(slides.filter(Boolean), slides[0] ? i : 0);
+});
 turnCover(0);
 function renderAlbum(category) {
   const grid = byId("photo-grid"), portrait = category === "portrait";
@@ -86,18 +98,15 @@ const coverPanel = document.querySelector(".cover");
 const stack = document.querySelector(".photo-stack");
 const play = byId("cover-play");
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let hovering = false;
 let timer;
 function scheduleCover() {
   clearTimeout(timer);
   play.textContent = paused ? "▷" : "Ⅱ";
   play.setAttribute("aria-label", paused ? "播放封面轮播" : "暂停封面轮播");
-  if (paused || hovering || document.hidden || dialog.open) return;
+  if (paused || document.hidden || dialog.open) return;
   timer = setTimeout(() => { turnCover(1); scheduleCover(); }, 5500);
 }
 play.onclick = () => { paused = !paused; scheduleCover(); };
-coverPanel.addEventListener("pointerenter", e => { hovering = e.pointerType === "mouse"; scheduleCover(); });
-coverPanel.addEventListener("pointerleave", () => { hovering = false; scheduleCover(); });
 coverPanel.addEventListener("click", scheduleCover);
 document.addEventListener("visibilitychange", scheduleCover);
 dialog.addEventListener("close", scheduleCover);
