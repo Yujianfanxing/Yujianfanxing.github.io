@@ -104,7 +104,7 @@ function scheduleCover() {
   play.textContent = paused ? "▷" : "Ⅱ";
   play.setAttribute("aria-label", paused ? "播放封面轮播" : "暂停封面轮播");
   if (paused || document.hidden || dialog.open) return;
-  timer = setTimeout(() => { turnCover(1); scheduleCover(); }, 5500);
+  timer = setTimeout(() => { turnCover(1); scheduleCover(); }, 3000);
 }
 play.onclick = () => { paused = !paused; scheduleCover(); };
 coverPanel.addEventListener("click", scheduleCover);

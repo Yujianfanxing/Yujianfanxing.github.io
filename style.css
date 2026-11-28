@@ -229,3 +229,23 @@ dialog.qr .viewer-shell {width:min(88vw,320px);}
   .single-photo { aspect-ratio: 4 / 3; }
   .single-photo img { height: 100%; }
 }
+
+@media (max-width: 650px) {
+  .journal-info h3, .featured-story h3, .more-stories {
+    font-family: var(--sans);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .more-stories { font-size: 21px; }
+  #article-links a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 14px;
+    padding-block: 16px;
+  }
+  #article-links strong {
+    font: 700 clamp(16px, 4.2vw, 18px)/1.45 var(--sans);
+    color: var(--ink);
+  }
+  #article-links time { font-size: 12px; }
+  #article-links q { font-size: 14px; line-height: 1.65; }
+}
