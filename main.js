@@ -140,7 +140,18 @@ new ResizeObserver(syncShelf).observe(shelf);
 new MutationObserver(()=>{shelf.scrollLeft=0;syncShelf();}).observe(shelf,{childList:true});
 syncShelf();
 const backTop=document.querySelector(".back-top");
-function syncTop(){backTop.hidden=window.scrollY<80;}
+const musicSection = byId("music");
+function syncTop() {
+  backTop.hidden = window.scrollY < 80;
+  if (backTop.hidden) return;
+  const button = backTop.getBoundingClientRect();
+  const center = button.top + button.height / 2;
+  const music = musicSection.getBoundingClientRect();
+  backTop.classList.toggle("over-music", center >= music.top && center < music.bottom);
+}
+window.addEventListener("resize", syncTop);
+new ResizeObserver(syncTop).observe(document.body);
 window.addEventListener("scroll",syncTop,{passive:true});
 syncTop();
+
 
