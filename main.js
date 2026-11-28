@@ -1,3 +1,10 @@
+function setPreview(image, file) {
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = "assets/" + file;
+  };
+  image.src = "assets/previews/" + file + ".webp";
+}
 const byId = id => document.getElementById(id);
 const photos = new Map(Object.values(albums).flat().map(photo => [photo[0], photo]));
 const coverTracks = [
@@ -17,7 +24,7 @@ function turnCover(step) {
     const img = byId(index ? "cover-detail" : "cover-img");
     img.closest("button").hidden = !photo;
     if (!photo) return;
-    img.src = "assets/" + photo[0];
+    setPreview(img, photo[0]);
     img.alt = photo[2];
   });
   byId("cover-caption").textContent = ["摄影手记", (slides[0] || slides[1])?.[1]].filter(Boolean).join(" · ");
@@ -49,14 +56,14 @@ function renderAlbum(category) {
   for (const {list,title,info,index} of cards) {
     const button=document.createElement("button"), img=document.createElement("img"), label=document.createElement("strong"), meta=document.createElement("small");
     button.type="button"; button.className="photo-card";
-    img.src="assets/"+list[index][0]; img.alt=list[index][2]; img.loading="lazy";
+    img.loading="lazy"; img.decoding="async"; setPreview(img, list[index][0]); img.alt=list[index][2];
     label.textContent=title; meta.textContent=info;
     const frame = document.createElement("span");
     frame.className = portrait ? "album-pages" : "single-photo";
     if (portrait) {
       for (const photo of list.slice(1,3).reverse()) {
         const page = document.createElement("img");
-        page.src = "assets/" + photo[0]; page.alt = ""; page.loading = "lazy";
+        page.loading = "lazy"; page.decoding = "async"; setPreview(page, photo[0]); page.alt = "";
         frame.append(page);
       }
     }
